@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Registration</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gradient-to-r from-blue-100 to-purple-200 min-h-screen p-5">
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-0 items-start">
+
+        <div class="bg-white shadow-2xl rounded-2xl p-6 w-full max-w-md mx-auto">
+
+            <h2 class="text-2xl font-bold text-center text-purple-700 mb-6">
+                Registration Form
+            </h2>
+
+            <form method="post" class="flex flex-col gap-4">
+
+                <div>
+                    <label class="lg:col-span-1 block text-sm font-medium">ID <span class="text-red-500" id="tid">*</span></label>
+                    <input type="text" name="tid" required
+                    class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium">Name <span class="text-red-500" id="name">*</span></label>
+                    <input type="text" name="name" required
+                    class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium">DOB <span class="text-red-500" id="dob">*</span></label>
+                    <input type="date" name="dob" required
+                    class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">Gender <span class="text-red-500" id="gender">*</span></label>
+                    <div class="flex gap-4">
+                        <label class="flex items-center gap-1">
+                            <input type="radio" name="gender" value="male" checked> Male
+                        </label>
+                        <label class="flex items-center gap-1">
+                            <input type="radio" name="gender" value="female"> Female
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium">Email <span class="text-red-500" id="email">*</span></label>
+                    <input type="email" name="email" required
+                    class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium">Phone <span class="text-red-500" id="phone">*</span></label>
+                    <input type="tel" name="phone" required
+                    class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium">Place <span class="text-red-500" id="place">*</span></label>
+                    <input type="text" name="place" required
+                    class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                </div>
+
+                <div class="flex justify-between mt-4">
+                    <button type="button"
+                    id="submitBtn"
+                    onclick="saveData()"
+                    class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700">
+                        Submit
+                    </button>
+
+                    <button type="reset"
+                    class="bg-gray-400 text-white px-4 py-2 rounded-lg hover:bg-gray-500">
+                        Reset
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+
+        <!-- table for display the inputed data  -->
+        <div class="lg:col-span-2 bg-white shadow-xl rounded-xl p-6 w-full overflow-x-auto">
+
+            <h2 class="text-2xl font-bold text-center text-purple-700 mb-6">
+                Registered Users
+            </h2>
+
+            <table class="w-full border border-gray-200 rounded-lg">
+                
+                <thead class="bg-purple-600 text-white">
+                    <tr>
+                        <th class="p-3 text-left">ID</th>
+                        <th class="p-3 text-left">Name</th>
+                        <th class="p-3 text-left">DOB</th>
+                        <th class="p-3 text-left">Gender</th>
+                        <th class="p-3 text-left">Email</th>
+                        <th class="p-3 text-left">Phone</th>
+                        <th class="p-3 text-left">Place</th>
+                        <th class="p-3 text-left">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="t-data" class="divide-y">
+                    <!-- teacher data display here -->
+                </tbody>
+                
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
